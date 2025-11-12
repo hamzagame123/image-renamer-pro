@@ -1,0 +1,11 @@
+# Node dependencies and build output
+electron-app/node_modules/
+electron-app/dist/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Editor files
+.DS_Store
+*.log

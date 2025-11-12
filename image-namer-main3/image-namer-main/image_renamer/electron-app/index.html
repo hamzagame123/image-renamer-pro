@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Image Renamer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="btn secondary" id="settingsBtn">Settings</button>
+          <button class="btn" id="selectFolderBtn">Select Folder</button>
+          <button class="btn" id="selectFilesBtn">Select Files</button>
+          <button class="btn toggle" id="previewModeBtn">Preview Mode</button>
+          <button class="btn accent" id="applyChangesBtn">Apply Changes</button>
+          <button class="btn" id="generateNewBtn">Generate New</button>
+        </div>
+        <div class="header-right">
+          <button class="btn" id="undoBtn">Undo</button>
+          <button class="btn" id="redoBtn">Redo</button>
+          <button class="btn danger" id="clearHistoryBtn">Clear History</button>
+        </div>
+      </header>
+      <main class="app-main">
+        <aside class="history-panel">
+          <div class="panel-header">
+            <h2>History</h2>
+            <div class="search-wrapper">
+              <input type="text" id="historySearch" placeholder="Search history..." />
+            </div>
+          </div>
+          <ul class="history-list" id="historyList"></ul>
+        </aside>
+        <section class="preview-panel">
+          <div class="preview-header">
+            <div class="preview-meta">
+              <h2 id="previewTitle">Image Preview</h2>
+              <p id="previewDetails">Drop images to begin</p>
+              <div class="tag-pill-container" id="activeTags"></div>
+            </div>
+            <div class="preview-controls">
+              <label class="toggle-switch">
+                <input type="checkbox" id="autoPreviewToggle" />
+                <span>Auto preview</span>
+              </label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="thumbnailToggle" checked />
+                <span>Show thumbnails</span>
+              </label>
+            </div>
+          </div>
+          <div class="preview-body">
+            <div class="preview-image" id="previewImage">
+              <span>Image Preview</span>
+            </div>
+            <div class="preview-details" id="previewList"></div>
+          </div>
+        </section>
+        <aside class="queue-panel">
+          <div class="panel-header">
+            <h2>Queue</h2>
+          </div>
+          <div class="drop-zone" id="dropZone">
+            <p>Drag &amp; Drop Files Here</p>
+          </div>
+          <ul class="queue-list" id="queueList"></ul>
+        </aside>
+      </main>
+    </div>
+
+    <div class="modal" id="settingsModal" aria-hidden="true">
+      <div class="modal-content">
+        <header class="modal-header">
+          <h2>Settings</h2>
+          <button class="icon-btn" id="closeSettings">✕</button>
+        </header>
+        <div class="modal-body">
+          <section>
+            <h3>Watched folders</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="watchToggle" />
+              <span>Watch folders for new images</span>
+            </label>
+            <div class="watched-folders" id="watchedFolders"></div>
+            <button class="btn" id="addWatchFolder">Add</button>
+          </section>
+          <section>
+            <h3>Renaming rules</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="skipNormalNamesToggle" />
+              <span>Skip files with normal names</span>
+            </label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="taggingToggle" />
+              <span>Enable tagging for files</span>
+            </label>
+            <div class="options-grid">
+              <div>
+                <h4>Separator</h4>
+                <div class="chip-group" id="separatorOptions">
+                  <button data-value="dash" class="chip active">dash</button>
+                  <button data-value="underscore" class="chip">underscore</button>
+                  <button data-value="space" class="chip">space</button>
+                  <button data-value="none" class="chip">none</button>
+                </div>
+              </div>
+              <div>
+                <h4>Casing</h4>
+                <div class="chip-group" id="casingOptions">
+                  <button data-value="title" class="chip active">Title Case</button>
+                  <button data-value="upper" class="chip">UPPERCASE</button>
+                  <button data-value="lower" class="chip">lowercase</button>
+                  <button data-value="kebab" class="chip">kebab-case</button>
+                  <button data-value="snake" class="chip">snake_case</button>
+                  <button data-value="original" class="chip">Keep Original</button>
+                </div>
+              </div>
+            </div>
+            <div class="instructions">
+              <h4>Custom instructions</h4>
+              <textarea id="customInstructions" placeholder="Describe how names should be generated..."></textarea>
+            </div>
+          </section>
+          <section>
+            <h3>Default tags</h3>
+            <div class="tag-editor" id="defaultTags"></div>
+            <div class="tag-input">
+              <input type="text" id="newTagInput" placeholder="Add tag" />
+              <button class="btn" id="addTagBtn">Add</button>
+            </div>
+          </section>
+          <section>
+            <h3>Export</h3>
+            <button class="btn" id="exportJsonBtn">Export JSON</button>
+            <button class="btn" id="exportCsvBtn">Export CSV</button>
+          </section>
+        </div>
+        <footer class="modal-footer">
+          <button class="btn secondary" id="cancelSettings">Cancel</button>
+          <button class="btn accent" id="saveSettings">Save</button>
+        </footer>
+      </div>
+    </div>
+
+    <script src="renderer.js" type="module"></script>
+  </body>
+</html>
